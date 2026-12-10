@@ -10,3 +10,9 @@ updates:
       - brainbicycle
     reviewers:
       - artsy/velocity-engineers
+    # Combine security bumps into a single PR; low-risk (patch/minor) ones are
+    # auto-merged once checks pass (see .github/workflows/run-dependabot-automerge.yml).
+    groups:
+      security:
+        applies-to: security-updates
+        patterns: ["*"]

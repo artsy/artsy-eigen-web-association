@@ -1,0 +1,9 @@
+name: Dependabot Auto-merge
+on: pull_request
+jobs:
+  automerge:
+    # Elevates Dependabot's otherwise read-only token so the merge can be enabled.
+    permissions:
+      contents: write
+      pull-requests: write
+    uses: artsy/duchamp/.github/workflows/dependabot-automerge.yml@main
