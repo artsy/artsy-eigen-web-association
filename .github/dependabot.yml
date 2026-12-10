@@ -6,6 +6,11 @@ updates:
       interval: daily
     # Limit to 0 to enable only security updates:
     open-pull-requests-limit: 0
+    # Conventional-commit PR titles so the validate-pr-title check passes (and
+    # auto-merge isn't blocked). Produces e.g. "chore(deps): bump ...".
+    commit-message:
+      prefix: "chore"
+      include: "scope"
     assignees:
       - brainbicycle
     # Review routing for PRs that don't auto-merge is via CODEOWNERS — the dependabot.yml
