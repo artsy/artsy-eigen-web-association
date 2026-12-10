@@ -8,8 +8,8 @@ updates:
     open-pull-requests-limit: 0
     assignees:
       - brainbicycle
-    reviewers:
-      - artsy/velocity-engineers
+    # Review routing for PRs that don't auto-merge is via CODEOWNERS — the dependabot.yml
+    # `reviewers:` field was retired by GitHub in Aug 2025 and is now silently ignored.
     # Combine security bumps into a single PR; low-risk (patch/minor) ones are
     # auto-merged once checks pass (see .github/workflows/run-dependabot-automerge.yml).
     groups:
