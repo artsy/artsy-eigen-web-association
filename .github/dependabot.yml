@@ -6,7 +6,18 @@ updates:
       interval: daily
     # Limit to 0 to enable only security updates:
     open-pull-requests-limit: 0
+    # Conventional-commit PR titles so the validate-pr-title check passes (and
+    # auto-merge isn't blocked). Produces e.g. "chore(deps): bump ...".
+    commit-message:
+      prefix: "chore"
+      include: "scope"
     assignees:
       - brainbicycle
-    reviewers:
-      - artsy/velocity-engineers
+    # Review routing for PRs that don't auto-merge is via CODEOWNERS — the dependabot.yml
+    # `reviewers:` field was retired by GitHub in Aug 2025 and is now silently ignored.
+    # Combine security bumps into a single PR; low-risk (patch/minor) ones are
+    # auto-merged once checks pass (see .github/workflows/run-dependabot-automerge.yml).
+    groups:
+      security:
+        applies-to: security-updates
+        patterns: ["*"]

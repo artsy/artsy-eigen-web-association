@@ -1,0 +1,6 @@
+# Dependency and CI changes route to the mobile platform team — this is how review
+# requests reach a team for Dependabot PRs that don't auto-merge (majors, CI failures),
+# since dependabot.yml's `reviewers:` field was retired in Aug 2025.
+/package.json      @artsy/mobile-platform
+/yarn.lock         @artsy/mobile-platform
+/.github/          @artsy/mobile-platform
