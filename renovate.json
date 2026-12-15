@@ -1,0 +1,29 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["@artsy:app"],
+  "assignees": ["brainbicycle"],
+  "vulnerabilityAlerts": {
+    "enabled": true,
+    "minimumReleaseAge": "2 days"
+  },
+  "minimumReleaseAge": "3 days",
+  "internalChecksFilter": "strict",
+  "packageRules": [
+    {
+      "description": "Auto-merge all non-major updates (incl. third-party) once checks pass — the aggressive policy from the dependency-automation RFC.",
+      "matchUpdateTypes": ["minor", "patch", "pin", "digest", "lockFileMaintenance"],
+      "automerge": true,
+      "dependencyDashboardApproval": false
+    },
+    {
+      "description": "Group all non-major updates into one PR so they don't race on the lockfile.",
+      "matchUpdateTypes": ["minor", "patch", "pin", "digest"],
+      "groupName": "all non-major"
+    },
+    {
+      "description": "Trust first-party packages immediately — no cooldown.",
+      "matchPackageNames": ["@artsy/**", "@omakase/**"],
+      "minimumReleaseAge": "0"
+    }
+  ]
+}
