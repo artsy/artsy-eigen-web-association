@@ -1,9 +1,9 @@
 import { unstable_dev } from "wrangler";
-import type { UnstableDevWorker } from "wrangler";
+import type { Unstable_DevWorker } from "wrangler";
 import { defaultAppleAppSiteAssociation, cmsAppleAppSiteAssociation } from "./constants";
 
 describe("Worker", () => {
-  let worker: UnstableDevWorker;
+  let worker: Unstable_DevWorker;
 
   interface AppleAppSiteAssociation {
     activitycontinuation: {
