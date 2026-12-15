@@ -1,0 +1,25 @@
+name: ☢️ Validate CircleCI Config
+
+# CircleCI does not report config-compilation failures back to GitHub as a
+# status, so a broken .circleci/config.yml (e.g. an orb bump that drops a
+# parameter) silently stops all pipelines — including deploys. This runs on
+# GitHub Actions, independent of CircleCI, so the failure is caught on the PR.
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize]
+  push:
+    branches: [main, release]
+
+env:
+  CIRCLECI_CLI_TELEMETRY: optout
+
+jobs:
+  validate-circleci-config:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install CircleCI CLI
+        run: curl -fLSs https://raw.githubusercontent.com/CircleCI-Public/circleci-cli/main/install.sh | sudo bash
+      - name: Validate .circleci/config.yml
+        run: circleci --skip-update-check config validate .circleci/config.yml
